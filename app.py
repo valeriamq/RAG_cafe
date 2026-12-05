@@ -40,6 +40,7 @@ def resumir_fuentes(nombre_tool: str, resultado: str) -> str:
 def responder(llm, historial, pregunta: str) -> str:
     """Ejecuta el ciclo del agente: el LLM pide tools hasta que puede responder."""
     mensajes = [SystemMessage(construir_system_prompt())] + historial + [HumanMessage(pregunta)]
+    consulto_documentos = False  # para hacer cumplir la regla "documentos primero"
 
     for paso in range(1, MAX_PASOS + 1):
         # 1. El LLM decide: responder directamente o pedir una o más tools
@@ -57,6 +58,14 @@ def responder(llm, historial, pregunta: str) -> str:
             print(f"\n  [TRAZA] Paso {paso} -> tool: {nombre}")
             print(f"          argumentos: {argumentos}")
 
+            # --- REGLA EN CÓDIGO: no se permite la web sin consultar antes los documentos ---
+            if nombre == "buscar_en_web" and not consulto_documentos:
+                resultado = ("BLOQUEADO por el sistema: antes de buscar en la web debes llamar a "
+                             "buscar_en_documentos para esta pregunta.")
+                print("          [BLOQUEADA] primero debe consultar los documentos")
+                mensajes.append(ToolMessage(content=resultado, tool_call_id=tool_call["id"]))
+                continue
+
             tool_elegida = tools_por_nombre.get(nombre)
             if tool_elegida is None:
                 resultado = f"Error: la herramienta '{nombre}' no existe."
@@ -66,6 +75,9 @@ def responder(llm, historial, pregunta: str) -> str:
                 except Exception as e:  # una tool que falla no debe tumbar el asistente
                     resultado = f"Error al ejecutar {nombre}: {e}"
 
+            if nombre == "buscar_en_documentos":
+                consulto_documentos = True
+
             print(f"          fuentes: {resumir_fuentes(nombre, str(resultado))}")
             mensajes.append(ToolMessage(content=str(resultado), tool_call_id=tool_call["id"]))
 
@@ -73,7 +85,7 @@ def responder(llm, historial, pregunta: str) -> str:
 
 
 def main():
-    llm = cargar_llm(max_tokens=4096, reasoning_effort="low").bind_tools(TOOLS)
+    llm = cargar_llm(max_tokens=4096, reasoning_effort="medium").bind_tools(TOOLS)
     historial = []
 
     print("=" * 70)
