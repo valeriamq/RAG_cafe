@@ -1,0 +1,12 @@
+# Claves
+.env
+
+# Base vectorial generada
+chroma_db/
+
+# Entorno virtual
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
