@@ -12,7 +12,7 @@ _embeddings = cargar_modelo_embeddings()
 _vector_store = cargar_vector_store(_embeddings)
 _tavily = TavilySearch(max_results=3)
 
-TOP_K = 5
+TOP_K = 4
 
 
 # ---------------------------------------------------------------------------
@@ -70,7 +70,7 @@ def buscar_en_web(consulta: str) -> str:
         bloques.append(
             f"[Resultado web {i}] {r.get('title', 'Sin título')}\n"
             f"URL: {r.get('url', '?')}\n"
-            f"{r.get('content', '')}"
+            f"{r.get('content', '')[:800]}"
         )
     return "[FUENTE EXTERNA - WEB]\n\n" + "\n\n---\n\n".join(bloques)
 

@@ -21,7 +21,7 @@ from tools import TOOLS  # noqa: E402  (se importa aquí para mostrar el mensaje
 
 tools_por_nombre = {t.name: t for t in TOOLS}  # nombre -> tool, para ejecutar la que pida el LLM
 MAX_PASOS = 6        # máximo de rondas LLM <-> tools por pregunta (evita ciclos infinitos)
-MAX_HISTORIAL = 6    # mensajes de conversación que se recuerdan (3 preguntas + 3 respuestas)
+MAX_HISTORIAL = 4    # mensajes de conversación que se recuerdan
 
 
 def resumir_fuentes(nombre_tool: str, resultado: str) -> str:
@@ -85,7 +85,7 @@ def responder(llm, historial, pregunta: str) -> str:
 
 
 def main():
-    llm = cargar_llm(max_tokens=4096, reasoning_effort="medium").bind_tools(TOOLS)
+    llm = cargar_llm(max_tokens=2048, reasoning_effort="medium").bind_tools(TOOLS)
     historial = []
 
     print("=" * 70)

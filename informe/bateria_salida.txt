@@ -1,0 +1,37 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261205181109
+Nombre de usuario: ASUSVIVOBOOKPRO\valer
+Usuario RunAs: ASUSVIVOBOOKPRO\valer
+Nombre de la configuración: 
+Máquina: ASUSVIVOBOOKPRO (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\valer\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Id. de proceso: 32616
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es informe\bateria_salida.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cPracticas_ESP_DS\x5ccafePS C:\Practicas_ESP_DS\cafe> ]633;B
+(.venv) python app.py
+          fuentes: causas_de_cada_defecto_y_como_evitarlas.pdf p.10, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.26, calidad_en_taza_pe
+rfil_sensorial_y_catacion.pdf p.2, causas_de_cada_defecto_y_como_evitarlas.pdf p.4, causas_de_cada_defecto_y_como_evitarlas.pdf p.4
+
+[ERROR] Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m90tnzeves3t617gvfa
+xq3wv` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8633, please reduce your message size and try again. Need m
+ore tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+Tú> salir
+
+Almendra> ¡Hasta luego!
+]633;D;0]633;A]633;P;Cwd=C:\x5cPracticas_ESP_DS\x5ccafePS C:\Practicas_ESP_DS\cafe> ]633;B
+(.venv) Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261205181736
+**********************
