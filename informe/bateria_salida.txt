@@ -1,6 +1,6 @@
 ﻿**********************
 Inicio de la transcripción de Windows PowerShell
-Hora de inicio: 20261205181109
+Hora de inicio: 20261205182630
 Nombre de usuario: ASUSVIVOBOOKPRO\valer
 Usuario RunAs: ASUSVIVOBOOKPRO\valer
 Nombre de la configuración: 
@@ -18,20 +18,297 @@ SerializationVersion: 1.1.0.1
 **********************
 La transcripción ha comenzado. El archivo de salida es informe\bateria_salida.txt
 ]633;D;0]633;A]633;P;Cwd=C:\x5cPracticas_ESP_DS\x5ccafePS C:\Practicas_ESP_DS\cafe> ]633;B
-(.venv) python app.py
-          fuentes: causas_de_cada_defecto_y_como_evitarlas.pdf p.10, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.26, calidad_en_taza_pe
-rfil_sensorial_y_catacion.pdf p.2, causas_de_cada_defecto_y_como_evitarlas.pdf p.4, causas_de_cada_defecto_y_como_evitarlas.pdf p.4
+(.venv) PS C:\Practicas_ESP_DS\cafe> python app.py
+Cargando modelo de embeddings y base vectorial...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+======================================================================
+Cafecito - Asistente de calidad y exportación de café colombiano
+Escribe tu pregunta. Para terminar escribe 'salir'.
+======================================================================
 
-[ERROR] Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m90tnzeves3t617gvfa
-xq3wv` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8633, please reduce your message size and try again. Need m
-ore tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Tú> ¿Cuál es la humedad máxima para exportar café excelso?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'humedad máxima café excelso exportación'}
+          fuentes: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.3, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.5, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4
+
+Cafecito> **Humedad máxima para exportar café Excelso**
+
+La Resolución 02 de 2016 del Comité Nacional de Cafeteros establece que la humedad del café verde destinado a exportación **no debe sobrepasar el 12,5 %** (doce punto cinco por ciento).  
+
+- **Documento:** *Resolución 02 de 2016 – Normas de calidad del café verde para exportación*  
+- **Página:** 3 (sección 3.1 – Humedad)  
+
+**Fuentes**
+
+- Documentos: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf, pág. 3.
+
+Tú> ¿Cuántas faltas se admiten en una muestra de 500 gramos de café excelso?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'faltas permitidas muestra 500 gramos café excelso'}
+          fuentes: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.3, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.2
+
+Cafecito> **Límite de faltas en una muestra de 500 g de café Excelso**
+
+Según la Resolución 02 de 2016 del Comité Nacional de Cafeteros, para la clasificación de defectos en café verde en almendra Excelso se analizan 500 g de muestra y **se admiten como máximo 24 faltas** por esa cantidad de café.
+
+- **Documento:** *Resolución 02 de 2016 – Normas de calidad del café verde para exportación*  
+- **Página:** 4 (sección 3.2 – Defectos, límite máximo de faltas)
+
+**Fuentes**
+
+- Documentos: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf, pág. 4.
+
+Tú> ¿En qué condiciones se debe almacenar el café para prevenir el defecto reposado?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'defecto reposado almacenamiento café verde'}
+          fuentes: causas_de_cada_defecto_y_como_evitarlas.pdf p.7, causas_de_cada_defecto_y_como_evitarlas.pdf p.8, causas_de_cada_defecto_y_como_evitarlas.pdf p.9, causas_de_cada_defecto_y_como_evitarlas.pdf p.8
+
+Cafecito> **Condiciones de almacenamiento para prevenir el defecto “reposado”**
+
+Según los documentos técnicos del Cenicafé, el café verde (en pergamino o almendra) debe conservarse bajo las siguientes condiciones para evitar que se produzca el defecto reposado:
+
+| Parámetro | Valor recomendado | Comentario |
+|-----------|-------------------|------------|
+| **Temperatura ambiente** | **≤ 20 °C** | Temperaturas superiores favorecen la oxidación y el envejecimiento del grano. |
+| **Humedad relativa del ambiente** | **< 75 %** | Humedades altas aceleran la pérdida de frescura y el aumento de la humedad del grano. |
+| **Humedad del grano** | **≤ 12,5 %** | Un contenido de humedad del grano mayor a 12,5 % favorece el reposo. |
+| **Exposición al oxígeno** | **Mínima** | Evitar la exposición directa del grano al aire libre; usar empaques herméticos o con barrera de gas. |
+| **Exposición a la luz** | **Nula o muy limitada** | Proteger el grano de la luz solar o de lámparas intensas mediante empaques opacos. |
+| **Ventilación** | **Buena y uniforme** | Facilita la uniformidad de temperatura y humedad dentro del almacén. |
+| **Higiene del almacén** | **Alta** | Mantener instalaciones, equipos y empaques limpios para impedir contaminaciones que aceleren el deterioro. |
+| **Tiempo de almacenamiento** | **Corto** | Reducir al máximo el periodo de acopio; el reposo se intensifica con almacenajes prolongados (> 3 meses). |
+| **Tipo de empaque** | **Empaques adecuados** (barrera contra luz y humedad) | Protege al grano de factores externos y mantiene condiciones estables. |
+
+**Resumen:**  
+Para prevenir el defecto reposado, el café debe almacenarse en un ambiente fresco (≤ 20 °C), seco (humedad relativa < 75 % y humedad del grano ≤ 12,5 %), con mínima exposición al oxígeno y a la luz, en empaques que ofrezcan barrera, con buena ventilación, higiene y tiempos de acopio reducidos.
+
+**Fuentes**
+
+- Documento: *causas_de_cada_defecto_y_como_evitarlas.pdf* – Página 8 (Figura 8 y tabla de factores que favorecen el reposo).  
+- Documento: *causas_de_cada_defecto_y_como_evitarlas.pdf* – Página 9 (Buenas prácticas para la prevención del defecto reposo).
+
+Tú> ¿Cuántas faltas permite la norma de exportación y qué prácticas evitan el defecto de fermento?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'faltas permitidas muestra 500 gramos café excelso norma exportación'}
+          fuentes: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.3, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.4
+
+  [TRAZA] Paso 2 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'prácticas evitar defecto fermento café verde'}
+          fuentes: causas_de_cada_defecto_y_como_evitarlas.pdf p.1, causas_de_cada_defecto_y_como_evitarlas.pdf p.4, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.33, causas_de_cada_defecto_y_como_evitarlas.pdf p.9
+
+  [TRAZA] Paso 3 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'prácticas prevención fermento café verde'}
+          fuentes: causas_de_cada_defecto_y_como_evitarlas.pdf p.10, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.2, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.26, calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.8
+
+Cafecito> **1. Límite de faltas permitido**
+
+En la Resolución 02 de 2016 del Comité Nacional de Cafeteros, para la clasificación de defectos del café verde en almendra Excelso se analizan 500 g de muestra y **se admiten como máximo 24 faltas** por esa cantidad de café.
+
+- **Fuente:** *Resolución 02 de 2016 – Normas de calidad del café verde para exportación* – pág. 4 (Procedimiento de Análisis: “Hasta veinticuatro (24) faltas por quinientos (500) gramos de muestra”).
+
+---
+
+**2. Prácticas que evitan el defecto “fermento”**
+
+El documento técnico de Cenicafé *“Causas de cada defecto y cómo evitarlas”* describe una serie de buenas prácticas para prevenir el defecto de fermento en el café verde:
+
+| Área | Práctica recomendada | Detalle |
+|------|----------------------|---------|
+| **Control de agroquímicos** | Aplicar fungicidas, herbicidas e insecticidas con rigor (dosis, época y forma) | Evita la contaminación del grano que favorece fermentaciones indeseadas. |
+| **Manejo de frutos caídos** | Descartar los frutos recogidos del suelo y no mezclarlos con café de buena calidad. |
+| **Evitar inmersión en aguas sucias** | No dejar el café en baba sumergido en aguas contaminadas, con pulpa o granos de guayaba. |
+| **Ambientes limpios durante poscosecha** | Durante la fermentación, el lavado, el secado, el transporte y el almacenamiento, asegurar ambientes libres de humo, emisiones, animales, material particulado, pinturas, disolventes, combustibles y productos olorosos. |
+| **Agua de beneficio** | Utilizar agua limpia para todas las etapas de beneficio y preparación del café. |
+| **Equipos de secado** | Los secadores mecánicos deben contar con intercambiador y chimenea para evitar combustión directa y contaminación cruzada con humo o combustibles. |
+| **Higiene general** | Mantener instalaciones, equipos y empaques en óptimas condiciones higiénicas para reducir la proliferación de microorganismos que pueden generar fermentos. |
+
+- **Fuente:** *Causas de cada defecto y cómo evitarlas* – pág. 10 (lista de buenas prácticas para la prevención de defectos, entre ellos el fermento).
+
+---
+
+### Resumen
+
+- **Faltas máximas permitidas:** 24 faltas por 500 g de muestra de café Excelso.  
+- **Prácticas clave para evitar el fermento:** control estricto de agroquímicos, descarte de frutos caídos, evitar inmersión en aguas sucias, mantener ambientes limpios y libres de humo durante todas las etapas poscosecha, usar agua limpia, asegurar equipos de secado adecuados y mantener una higiene rigurosa en almacenes y equipos.
+
+---
+
+**Fuentes**
+
+- **Documentos:**  
+  - *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 4.  
+  - *causas_de_cada_defecto_y_como_evitarlas.pdf* – pág. 10.
+
+Tú> ¿Qué humedad máxima exige la norma para exportar y qué humedad tenía en promedio el café de las fincas estudiadas por Cenicafé?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'humedad máxima café verde exportación Resolución 02 de 2016'}
+          fuentes: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.2, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.3, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.5, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.1
+
+  [TRAZA] Paso 2 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'humedad promedio café fincas estudiadas Cenicafé'}
+          fuentes: calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.13, calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.15, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.5, calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.1
+
+Cafecito> **Humedad máxima exigida por la norma de exportación**
+
+- La Resolución 02 de 2016 del Comité Nacional de Cafeteros establece que la humedad del café verde **no debe sobrepasar el 12,5 %** (medida con equipos basados en la constante dieléctrica y calibrados según el método ISO 6673).  
+- Además, el parágrafo primero del mismo documento indica que el café a exportar debe presentar una humedad **en el rango de 8 % a 12,5 %**.
+
+**Humedad promedio del café de las fincas estudiadas por Cenicafé**
+
+- En el estudio “Calidad física del café de varias regiones de Colombia según altitud, suelos y buenas prácticas de beneficio” (Revista Cenicafé 67 (1): 7‑40, 2016), se midió la humedad de 162 muestras de café con trazabilidad de finca. El **promedio de la humedad del café en pergamino fue de 11,1 %**.  
+- Las tablas del mismo artículo (pág. 13 y 15) muestran promedios por departamento y variedad que oscilan entre 10,9 % y 13,4 %, confirmando que el valor global de 11,1 % representa la media de todas las fincas analizadas.
+
+---
+
+### Resumen
+
+| Concepto | Valor |
+|----------|-------|
+| **Humedad máxima permitida para exportar** | ≤ 12,5 % (rango 8 %‑12,5 %) |
+| **Humedad promedio del café de fincas estudiadas por Cenicafé** | 11,1 % (café pergamino) |
+
+---
+
+**Fuentes**
+
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 3 (sección 3.1 “Humedad”).  
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 5 (parágrafo primero, rango 8 %‑12,5 %).  
+- **Documento:** *calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf* – pág. 1 (promedio de humedad del café pergamino = 11,1 %).  
+- **Documento:** *calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf* – pág. 13 y 15 (tablas de promedios por departamento y variedad).
+
+Tú> Tengo una muestra con 11,5% de humedad, 8 granos negros, 4 parcialmente vinagres y 30 granos mordidos. ¿Se puede exportar como excelso?
+
+  [TRAZA] Paso 1 -> tool: evaluar_lote_exportacion
+          argumentos: {'granos_broca_leve': 0, 'granos_grupo1': 8, 'granos_grupo1_parciales': 4, 'granos_grupo2': 30, 'humedad': 11.5, 'porcentaje_bajo_malla14': None, 'porcentaje_sobre_malla15': None}
+          fuentes: cálculo local según Resolución 02 de 2016
+
+Cafecito> **Resultado de la evaluación**
+
+- **Faltas totales:** 16 faltas (máximo permitido 24).  
+- **Humedad:** 11,5 % (dentro del rango permitido ≤ 12,5 %).  
+
+**VEREDICTO:** **EXPORTABLE como Café Excelso** según la Resolución 02 de 2016.
+
+> *Nota:* La herramienta solo verifica humedad y faltas. Para la exportación definitiva también deben cumplirse los requisitos de olor, color, prueba de taza y ausencia de infestación (artículos 3.3‑3.6 de la norma).  
+
+---
+
+**Fuentes**
+
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 4 (máximo 24 faltas por 500 g).  
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 3 (humedad máxima 12,5 %).
+
+Tú> Un lote tiene 12% de humedad, 15 granos negros, 40 ligeramente picados por broca y 60 inmaduros. ¿Cumple para exportar?
+
+  [TRAZA] Paso 1 -> tool: evaluar_lote_exportacion
+          argumentos: {'granos_broca_leve': 40, 'granos_grupo1': 15, 'granos_grupo1_parciales': 0, 'granos_grupo2': 60, 'humedad': 12, 'porcentaje_bajo_malla14': None, 'porcentaje_sobre_malla15': None}
+          fuentes: cálculo local según Resolución 02 de 2016
+
+Cafecito> **Resultado de la evaluación**
+
+- **Faltas totales:** 31 faltas (máximo permitido 24).  
+- **Humedad:** 12 % (dentro del rango permitido ≤ 12,5 %).  
+
+**VEREDICTO:** **NO cumple** como Café Excelso, porque supera el límite de faltas permitido.  
+
+> *Observación:* Aunque la humedad está dentro del rango, el número de faltas (31 >) excede el máximo de 24 faltas por 500 g establecido en la Resolución 02 de 2016. En consecuencia, el lote no puede exportarse bajo la categoría “Excelso”. Podría considerarse para otras calidades, siempre que cumpla con los requisitos específicos de esas categorías (marcado, certificación, etc.).
+
+---
+
+**Fuentes**
+
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 4 (máximo 24 faltas por 500 g).  
+- **Documento:** *resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf* – pág. 3 (humedad máxima 12,5 %).
+
+Tú> ¿Cuál es el precio interno de referencia del café hoy?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'precio interno de referencia café'}
+          fuentes: calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.33, calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.34, calidad_fisica_defectos_humedad_factor_de_rendimiento_en_trilla.pdf p.14, calidad_en_taza_perfil_sensorial_y_catacion.pdf p.5
+
+  [TRAZA] Paso 2 -> tool: buscar_en_web
+          argumentos: {'consulta': 'precio interno de referencia café Colombia 2026'}
+          fuentes: https://mitoracoffee.com.co/precio-del-cafe-hoy, https://www.instagram.com/p/DgIy06VRM6V, https://federaciondecafeteros.org/publicaciones
+
+Cafecito> **Precio interno de referencia (PIR) del café pergamino seco – 125 kg**
+
+- **Valor más reciente encontrado:** **$2.165.000** por carga de 125 kg.  
+- **Fecha de publicación:** **24 de noviembre de 2026** (última actualización disponible).  
+
+> El PIR es publicado semanalmente por la Federación Nacional de Cafeteros (FNC) y sirve como referencia para la compra del café pergamino seco en el mercado interno.
+
+---
+
+### Información externa (web)
+
+| Fuente | Fecha de la información | Precio citado |
+|--------|------------------------|---------------|
+| Mitorá Coffee – “Precio del café hoy en Colombia” | 3 noviembre 2026 | $2.050.000 por carga de 125 kg |
+| Instagram – ComproCampo (publicación de la FNC) | 24 noviembre 2026 | **$2.165.000** por carga de 125 kg |
+| Federación Nacional de Cafeteros – sección publicaciones | 23 octubre 2026 | $2.148.000 por carga de 125 kg |
+
+**Fuente principal utilizada:** Instagram de ComproCampo que reproduce la publicación oficial de la Federación Nacional de Cafeteros del 24 noviembre 2026.
+
+---
+
+### Fuentes
+
+- **Web:**  
+  1. https://mitoracoffee.com.co/precio-del-cafe-hoy (consultado 3 nov 2026)  
+  2. https://www.instagram.com/p/DgIy06VRM6V (publicación 24 nov 2026)  
+  3. https://federaciondecafeteros.org/publicaciones (fecha 23 oct 2026)  
+
+*Nota:* Los precios pueden variar día a día; se recomienda consultar la publicación semanal oficial de la Federación Nacional de Cafeteros para obtener el valor exacto del día actual.
+
+Tú> ¿Cuántos sacos de café exportó Colombia en 2025?
+
+  [TRAZA] Paso 1 -> tool: buscar_en_documentos
+          argumentos: {'consulta': 'exportación café 2025 sacos Colombia'}
+          fuentes: resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.5, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.2, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.5, resolucion_02_2016_normas_calidad_cafe_verde_exportacion.pdf p.2
+
+  [TRAZA] Paso 2 -> tool: buscar_en_web
+          argumentos: {'consulta': 'café exportado Colombia 2025 sacos'}
+          fuentes: https://latiendadelcafe.co/blogs/cafe-colombiano/estadisticas-exportacion-cafe-colombia-2025, https://extrategiamedios.com/colombia-es-el-tercer-mayor-exportador-de-cafe-del-mundo-con-132-millones-de-sacos-en-2025, https://pencraftednews.com/datos-de-exportacion-de-cafe-de-colombia-2025-tendencias-recientes-e-insights-de-exportacion
+
+Cafecito> **Respuesta**
+
+No encontré esta información en los documentos.
+
+### Información externa (web)
+
+| Fuente | Fecha de publicación | Volumen exportado (sacos de 60 kg) |
+|--------|----------------------|-----------------------------------|
+| La Tienda del Café – “Estadísticas de la exportación de café en Colombia 2025” | 2025 | **13,1 millones de sacos** |
+| Extrategia Medios – “Colombia es el tercer mayor exportador de café del mundo, con 13,2 millones de sacos en 2025” | 2025 | **13,2 millones de sacos** (cita a la Organización Internacional del Café – ICO) |
+| PenCraftedNews – “Datos de Exportación de Café de Colombia 2025” | 2025 | **10,9 – 11,3 millones de sacos** (estimaciones a partir de registros aduaneros) |
+
+**Interpretación:**  
+Los dos primeros informes, provenientes de fuentes del sector cafetalero y de la Organización Internacional del Café (ICO), indican que Colombia exportó entre **13,1 y 13,2 millones de sacos** de café de 60 kg en 2025. Estas cifras son las más citadas en los medios especializados y se consideran la referencia oficial para ese año.
+
+---
+
+#### Fuentes
+
+- **Web:**  
+  1. https://latiendadelcafe.co/blogs/cafe-colombiano/estadisticas-exportacion-cafe-colombia-2025  
+  2. https://extrategiamedios.com/colombia-es-el-tercer-mayor-exportador-de-cafe-del-mundo-con-132-millones-de-sacos-en-2025  
+  3. https://pencraftednews.com/datos-de-exportacion-de-cafe-de-colombia-2025-tendencias-recientes-e-insights-de-exportacion  
+
+Tú> ¿Quién ganó el último mundial de fútbol?
+
+Cafecito> Mi especialidad es la calidad y exportación del café verde colombiano. No dispongo de información sobre deportes. Si tienes alguna consulta relacionada con el café, estaré encantado de ayudarte.
 
 Tú> salir
 
-Almendra> ¡Hasta luego!
+Cafecito> ¡Hasta luego!
 ]633;D;0]633;A]633;P;Cwd=C:\x5cPracticas_ESP_DS\x5ccafePS C:\Practicas_ESP_DS\cafe> ]633;B
 (.venv) Stop-Transcript
 **********************
 Fin de la transcripción de Windows PowerShell
-Hora de finalización: 20261205181736
+Hora de finalización: 20261205184753
 **********************

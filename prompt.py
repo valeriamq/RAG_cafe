@@ -1,6 +1,6 @@
 from datetime import date
 
-NOMBRE_ASISTENTE = "Almendra"
+NOMBRE_ASISTENTE = "Cafecito"
 
 
 def construir_system_prompt() -> str:
